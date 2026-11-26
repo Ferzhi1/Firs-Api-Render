@@ -1,0 +1,20 @@
+name: Build & Deploy to Render
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Verificar compilación con Docker
+        run: docker build -t firstapi .
+
+      - name: Desplegar en Render
+        run: curl -f -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
